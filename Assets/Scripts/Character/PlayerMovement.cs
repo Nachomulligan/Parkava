@@ -264,7 +264,9 @@ public class PlayerMovement : MonoBehaviour
             return false;
 
         bool includedInGroundMask = (whatIsGround.value & (1 << collider.gameObject.layer)) != 0;
-        return includedInGroundMask || collider is TerrainCollider;
+        string layerName = LayerMask.LayerToName(collider.gameObject.layer);
+        bool isWwiseFootstepGround = layerName == "Water" || layerName == "Rock";
+        return includedInGroundMask || collider is TerrainCollider || isWwiseFootstepGround;
     }
 
     private void LateUpdate()

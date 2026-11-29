@@ -49,6 +49,7 @@ namespace AK
                 static const AkUniqueID DIRT = 2195636714U;
                 static const AkUniqueID GRASS = 4248645337U;
                 static const AkUniqueID GRAVEL = 2185786256U;
+                static const AkUniqueID ROCK = 2144363834U;
                 static const AkUniqueID WATER = 2654748154U;
             } // namespace SWITCH
         } // namespace FOOTSTEPS

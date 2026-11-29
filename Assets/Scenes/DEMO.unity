@@ -1441,6 +1441,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: untitled
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 71a2ce74338ce1347a32dbc9f52e36b3,
+        type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1589,7 +1594,7 @@ PrefabInstance:
     - target: {fileID: 4711985740965223744, guid: 849899a4075597949872542b827a44f3,
         type: 3}
       propertyPath: whatIsGround.m_Bits
-      value: 144
+      value: 1168
       objectReference: {fileID: 0}
     - target: {fileID: 6499006508349350451, guid: 849899a4075597949872542b827a44f3,
         type: 3}
@@ -1614,7 +1619,7 @@ PrefabInstance:
     - target: {fileID: 7111111111111111111, guid: 849899a4075597949872542b827a44f3,
         type: 3}
       propertyPath: stepIntervalAtReferenceSpeed
-      value: 0.24
+      value: 0.3
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6095617452386547821, guid: 849899a4075597949872542b827a44f3, type: 3}

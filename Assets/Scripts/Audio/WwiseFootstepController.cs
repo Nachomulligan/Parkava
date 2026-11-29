@@ -11,6 +11,7 @@ public class WwiseFootstepController : MonoBehaviour
     private const uint DirtSwitchId = 2195636714;
     private const uint GrassSwitchId = 4248645337;
     private const uint GravelSwitchId = 2185786256;
+    private const uint RockSwitchId = 2144363834;
     private const uint WaterSwitchId = 2654748154;
 
     [Header("Wwise")]
@@ -172,6 +173,7 @@ public class WwiseFootstepController : MonoBehaviour
     {
         if (switchId == GrassSwitchId) return "GRASS";
         if (switchId == GravelSwitchId) return "GRAVEL";
+        if (switchId == RockSwitchId) return "ROCK";
         if (switchId == WaterSwitchId) return "WATER";
         if (switchId == DirtSwitchId) return "DIRT";
         return "UNKNOWN";
@@ -275,6 +277,7 @@ public class WwiseFootstepController : MonoBehaviour
         {
             FootstepSurfaceType.Grass => GrassSwitchId,
             FootstepSurfaceType.Gravel => GravelSwitchId,
+            FootstepSurfaceType.Rock => RockSwitchId,
             FootstepSurfaceType.Water => WaterSwitchId,
             _ => DirtSwitchId
         };
@@ -355,6 +358,8 @@ public class WwiseFootstepController : MonoBehaviour
         string normalizedName = surfaceName.ToLowerInvariant();
         if (normalizedName.Contains("grass"))
             switchId = GrassSwitchId;
+        else if (normalizedName.Contains("rock"))
+            switchId = RockSwitchId;
         else if (normalizedName.Contains("road") || normalizedName.Contains("gravel"))
             switchId = GravelSwitchId;
         else if (normalizedName.Contains("water"))

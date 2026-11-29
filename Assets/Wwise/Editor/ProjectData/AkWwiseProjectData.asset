@@ -470,7 +470,7 @@ MonoBehaviour:
         guid: 0d6461d8c1fd394d8f70288a31be7ee4
       Path: Events\Default Work Unit\Play_SWC_Footsteps
       maxAttenuation: 0
-      maxDuration: 1.1892071
+      maxDuration: 1.5117605
       minDuration: 0.19508797
     - name: Play_SWC_Hit
       guid: 7ea8dc51a5f8b645ac4ac23911402253
@@ -862,7 +862,7 @@ MonoBehaviour:
     ParentPath: Switches\SwitchesNacho
     guid: 7fdc6fbf9fd3e642afb6f2dc4d554f97
     GuidInternal: 
-    m_lastTime: -8584093432701965282
+    m_lastTime: -8584056174796275891
     List:
     - name: Footsteps
       guid: 1ec5a1170a68c148bf7d11f38831caa1
@@ -927,6 +927,22 @@ MonoBehaviour:
         - ElementName: Gravel
           ObjectType: 10
           guid: d613aedf99b70847ae4e2ce78f8e3a0c
+      - name: Rock
+        guid: d2f0ba479889de41a8fd8d695aa39701
+        id: 2144363834
+        PathAndIcons:
+        - ElementName: Switches
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: SwitchesNacho
+          ObjectType: 12
+          guid: 7fdc6fbf9fd3e642afb6f2dc4d554f97
+        - ElementName: Footsteps
+          ObjectType: 11
+          guid: 1ec5a1170a68c148bf7d11f38831caa1
+        - ElementName: Rock
+          ObjectType: 10
+          guid: d2f0ba479889de41a8fd8d695aa39701
       - name: Water
         guid: a0a7e63afe503b449e63ad9ea9e85ad8
         id: 2654748154
@@ -1026,7 +1042,7 @@ MonoBehaviour:
     GuidInternal: 
     m_lastTime: -8584102786214775808
     List: []
-  ExpandedFileSystemItemIds: 02000000050000000600000007000000080000000f00000010000000110000001f00000022000000230000002400000025000000260000003c0000003d000000
+  ExpandedFileSystemItemIds: 02000000050000000600000007000000080000000b0000000c0000000f00000010000000110000001f00000022000000230000002400000025000000260000003c0000003d000000
   ExpandedWaapiItemIds: 02000000050000000600000007000000080000000f00000010000000110000001f0000002200000023000000240000002500000026000000
   AutoSyncSelection: 1
   autoPopulateEnabled: 1

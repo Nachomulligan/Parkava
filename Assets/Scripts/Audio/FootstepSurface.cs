@@ -5,6 +5,7 @@ public enum FootstepSurfaceType
     Dirt,
     Grass,
     Gravel,
+    Rock,
     Water
 }
 
