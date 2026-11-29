@@ -1,6 +1,4 @@
 ﻿using HealthSystem;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Character : MonoBehaviour
@@ -12,11 +10,25 @@ public class Character : MonoBehaviour
 
     [Header("Health Settings")]
     public IHealth health;
-    [SerializeField] private int initialHealth = 1;
+    [SerializeField, Min(1)] private int initialHealth = 100;
+
+    [Header("Wwise Hit Feedback")]
+    [SerializeField] private bool playHitSwitchEvent = true;
+
+    [Header("Damage Settings")]
+    [SerializeField, Min(0f)] private float damageCooldown = 0.5f;
+
+    private const uint HitSwitchGroupId = 1116398592;
+    private const uint OneHitSwitchId = 1850445558;
+    private const uint TwoHitSwitchId = 3681276200;
+    private const uint ThreeHitSwitchId = 1511018886;
 
     // Metrics tracking
     private MetricsManager _metricsManager;
     private string _lastDeathCause = "unknown";
+    private int _consecutiveHitCount;
+    private DestructiblePlatformService _platformService;
+    private float _nextDamageTime;
 
     private void Awake()
     {
@@ -28,10 +40,10 @@ public class Character : MonoBehaviour
         health = new Health(initialHealth);
         health.OnDeath += Die;
         
-        var platformService = ServiceLocator.Instance.GetService(nameof(DestructiblePlatformService)) as DestructiblePlatformService;
-        if (platformService != null)
+        _platformService = ServiceLocator.Instance.GetService(nameof(DestructiblePlatformService)) as DestructiblePlatformService;
+        if (_platformService != null)
         {
-            health.OnDeath += platformService.ReactivateAllPlatforms;
+            health.OnDeath += _platformService.ReactivateAllPlatforms;
         }
 
         _metricsManager = MetricsManager.Instance;
@@ -73,7 +85,77 @@ public class Character : MonoBehaviour
 
     public void SetHP(int value)
     {
-        health = new Health(value);
+        if (health != null)
+        {
+            health.OnDeath -= Die;
+            if (_platformService != null)
+                health.OnDeath -= _platformService.ReactivateAllPlatforms;
+        }
+
+        initialHealth = Mathf.Max(1, value);
+        health = new Health(initialHealth);
+        health.OnDeath += Die;
+        if (_platformService != null)
+            health.OnDeath += _platformService.ReactivateAllPlatforms;
+        _consecutiveHitCount = 0;
+    }
+
+    /// <summary>Applies damage and selects the Wwise hit switch in hit order.</summary>
+    public void TakeDamage(int damage, string deathCause = null)
+    {
+        if (health == null || damage <= 0 || health.GetCurrentHealth() <= 0)
+            return;
+
+        if (Time.time < _nextDamageTime)
+            return;
+
+        _nextDamageTime = Time.time + damageCooldown;
+
+        if (!string.IsNullOrEmpty(deathCause))
+            SetDeathCause(deathCause);
+
+        health.TakeDamage(damage);
+        _consecutiveHitCount++;
+        PostHitSound();
+    }
+
+    public void Heal(int amount)
+    {
+        if (health == null || amount <= 0)
+            return;
+
+        health.Heal(amount);
+
+        // A full recovery starts a fresh sequence of hit reactions.
+        if (health.GetCurrentHealth() >= health.GetMaxHealth())
+            _consecutiveHitCount = 0;
+    }
+
+    private void OnValidate()
+    {
+        initialHealth = 100;
+    }
+
+    private void PostHitSound()
+    {
+        if (!playHitSwitchEvent)
+            return;
+
+        if (!AkSoundEngine.IsInitialized())
+        {
+            Debug.LogWarning("Wwise is not initialized; hit sound was skipped.", this);
+            return;
+        }
+
+        uint switchId = _consecutiveHitCount switch
+        {
+            1 => OneHitSwitchId,
+            2 => TwoHitSwitchId,
+            _ => ThreeHitSwitchId
+        };
+
+        AkSoundEngine.SetSwitch(HitSwitchGroupId, switchId, gameObject);
+        AkSoundEngine.PostEvent("Play_SWC_Hit", gameObject);
     }
 
     public void SetShield(int shieldAmount)
@@ -157,6 +239,9 @@ public class Character : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        if (interactionPoint == null)
+            return;
+
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(interactionPoint.position, interactionRadius);
     }

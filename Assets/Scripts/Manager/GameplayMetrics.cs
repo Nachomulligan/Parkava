@@ -1,4 +1,3 @@
-using Unity.Services.Analytics;
 using UnityEngine;
 
 
@@ -16,10 +15,6 @@ public class GameplayMetrics : MonoBehaviour
             _currentPlayerId = _playerDataManager.GetPlayerId();
             Debug.Log($"[Gameplay] Player ID loaded: {_currentPlayerId}");
 
-            var runEvent = new RunStartedEvent();
-            runEvent.PlayerId = _currentPlayerId;
-            runEvent.CurrentAttemptNumber = _playerDataManager.RunCount;
-            AnalyticsService.Instance.RecordEvent(runEvent);
             InitializeMetrics(_currentPlayerId);
         }
         else

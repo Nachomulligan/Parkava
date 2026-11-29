@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Unity.Services.Analytics;
 
 /// <summary>
 /// Gestor centralizado de metricas y analytics del juego.
@@ -10,42 +9,42 @@ using Unity.Services.Analytics;
 public class MetricsManager : MonoBehaviour
 {
     private static MetricsManager _instance;
-    
+
     // IDs Persistentes
     private string _playerId;
     private string _currentSessionId;
-    
-    // Estado Actual 
+
+    // Estado Actual
     private string _currentZoneId;
-    
+
     // Contadores por Zona
     private int _totalAttemptsInZone;
     private int _currentAttemptNumber;
     private int _totalDeathsInZone;
-    
+
     // Timers (en segundos)
     private float _runTimeSeconds;
     private float _checkpointTimeSeconds;
     private float _sessionTimeInZoneSeconds;
-    
+
     //  Estado de Checkpoints
     private string _lastCheckpointId = "start";
     private string _previousCheckpointId = "start";
     private int _totalCheckpointsInZone = 0;
     private int _livesRemaining = 3;
-    
+
     // Tracking de Sesion
     private List<string> _zonesAttemptedInSession = new List<string>();
     private int _totalAttemptsInSession;
     private string _furthestCheckpointInSession = "start";
     private DateTime _sessionStartTime;
-    
+
     // Estados de Control
     private bool _isGameplayActive = false;
     private bool _isSessionActive = false;
     private float _sessionStartRealTime;
-    
-    // Checkpoints visitados en run actual 
+
+    // Checkpoints visitados en run actual
     private HashSet<string> _checkpointsVisitedThisRun = new HashSet<string>();
 
     public static MetricsManager Instance
@@ -75,9 +74,9 @@ public class MetricsManager : MonoBehaviour
 
         _instance = this;
         DontDestroyOnLoad(gameObject);
-        
+
         ServiceLocator.Instance.SetService(nameof(MetricsManager), this);
-        
+
         InitializeSession();
     }
 
@@ -144,15 +143,7 @@ public class MetricsManager : MonoBehaviour
             _zonesAttemptedInSession.Add(zoneId);
         }
 
-        RunStartedEvent evt = new RunStartedEvent
-        {
-            PlayerId = _playerId,
-            ZoneId = zoneId,
-            CurrentAttemptNumber = _currentAttemptNumber,
-            SessionId = _currentSessionId
-        };
-
-        AnalyticsService.Instance.RecordEvent(evt);
+        // Unity Analytics is disabled for this project. Keep local counters only.
         Debug.Log($"[Metrics] Run Started - Zone: {zoneId}, Attempt: {_currentAttemptNumber}");
     }
 
@@ -180,20 +171,7 @@ public class MetricsManager : MonoBehaviour
             platformType = "unknown";
         }
 
-        PlatformSteppedOnEvent evt = new PlatformSteppedOnEvent
-        {
-            PlayerId = _playerId ?? "unknown",
-            PlatformId = platformId,
-            PlatformType = platformType,
-            CurrentAttemptNumber = _currentAttemptNumber,
-            LivesRemaining = _livesRemaining,
-            RunTimeSeconds = Mathf.FloorToInt(_runTimeSeconds),
-            CheckpointTimeSeconds = Mathf.FloorToInt(_checkpointTimeSeconds),
-            SessionTimeSeconds = Mathf.FloorToInt(_sessionTimeInZoneSeconds),
-            ZoneId = _currentZoneId
-        };
-
-        AnalyticsService.Instance.RecordEvent(evt);
+        // Unity Analytics is disabled for this project. Keep local counters only.
         Debug.Log($"[Metrics] Platform Stepped On - ID: {platformId}, Type: {platformType}, Zone: {_currentZoneId}");
     }
 
@@ -205,23 +183,8 @@ public class MetricsManager : MonoBehaviour
     {
         _totalDeathsInZone++;
         _livesRemaining--;
-        
-        PlayerDiedEvent evt = new PlayerDiedEvent
-        {
-            PlayerId = _playerId,
-            DeathCause = deathCause,
-            DeathPositionX = deathPosition.x,
-            DeathPositionY = deathPosition.y,
-            DeathPositionZ = deathPosition.z,
-            ZoneId = _currentZoneId,
-            CurrentAttemptNumber = _currentAttemptNumber,
-            RunTimeSeconds = Mathf.FloorToInt(_runTimeSeconds),
-            CheckpointTimeSeconds = Mathf.FloorToInt(_checkpointTimeSeconds),
-            SessionTimeSeconds = Mathf.FloorToInt(_sessionTimeInZoneSeconds),
-            LastCheckpointId = _lastCheckpointId
-        };
 
-        AnalyticsService.Instance.RecordEvent(evt);
+        // Unity Analytics is disabled for this project. Keep local counters only.
         Debug.Log($"[Metrics] Player Died - Cause: {deathCause}, Lives Remaining: {_livesRemaining}");
 
         // Resetear checkpoint time (vuelve desde ?ltimo checkpoint)
@@ -247,21 +210,8 @@ public class MetricsManager : MonoBehaviour
 
         _checkpointsVisitedThisRun.Add(checkpointId);
         _previousCheckpointId = _lastCheckpointId;
-        
-        CheckpointReachedEvent evt = new CheckpointReachedEvent
-        {
-            PlayerId = _playerId,
-            CheckpointId = checkpointId,
-            ZoneId = _currentZoneId,
-            CurrentAttemptNumber = _currentAttemptNumber,
-            LivesRemaining = _livesRemaining,
-            TotalAttemptsInZone = _totalAttemptsInZone,
-            CheckpointTimeSeconds = Mathf.FloorToInt(_checkpointTimeSeconds),
-            SessionTimeSeconds = Mathf.FloorToInt(_sessionTimeInZoneSeconds),
-            PreviousCheckpointId = _previousCheckpointId
-        };
 
-        AnalyticsService.Instance.RecordEvent(evt);
+        // Unity Analytics is disabled for this project. Keep local checkpoint tracking only.
         Debug.Log($"[Metrics] Checkpoint Reached - ID: {checkpointId}");
 
         // Actualizar checkpoint actual y resetear timer
@@ -277,19 +227,7 @@ public class MetricsManager : MonoBehaviour
     /// </summary>
     public void OnZoneCompleted()
     {
-        ZoneWinReachedEvent evt = new ZoneWinReachedEvent
-        {
-            PlayerId = _playerId,
-            ZoneId = _currentZoneId,
-            TotalAttemptsInZone = _totalAttemptsInZone,
-            TotalDeathsInZone = _totalDeathsInZone,
-            WinCompletionTimeSeconds = _runTimeSeconds,
-            TotalCheckpointsInZone = _totalCheckpointsInZone,
-            SessionId = _currentSessionId,
-            SessionTimeInZoneSeconds = Mathf.FloorToInt(_sessionTimeInZoneSeconds)
-        };
-
-        AnalyticsService.Instance.RecordEvent(evt);
+        // Unity Analytics is disabled for this project. Keep local completion tracking only.
         Debug.Log($"[Metrics] Zone Completed - Zone: {_currentZoneId}, Time: {_runTimeSeconds}s");
 
         ResetZoneCounters();
@@ -300,16 +238,7 @@ public class MetricsManager : MonoBehaviour
     /// </summary>
     public void OnRunExited()
     {
-        RunExitedEvent evt = new RunExitedEvent
-        {
-            PlayerId = _playerId,
-            ZoneId = _currentZoneId,
-            CurrentAttemptNumber = _currentAttemptNumber,
-            RunTimeSeconds = Mathf.FloorToInt(_runTimeSeconds),
-            FurthestCheckpointReached = _lastCheckpointId
-        };
-
-        AnalyticsService.Instance.RecordEvent(evt);
+        // Unity Analytics is disabled for this project. Keep local run state only.
         Debug.Log($"[Metrics] Run Exited - Zone: {_currentZoneId}");
 
         _isGameplayActive = false;
@@ -386,18 +315,8 @@ public class MetricsManager : MonoBehaviour
 
         float sessionDuration = (Time.realtimeSinceStartup - _sessionStartRealTime) / 60f;
 
-        SessionEndedEvent evt = new SessionEndedEvent
-        {
-            PlayerId = _playerId,
-            SessionId = _currentSessionId,
-            SessionDurationMinutes = sessionDuration,
-            TotalAttemptsInSession = _totalAttemptsInSession,
-            ZonesAttemptedList = string.Join(",", _zonesAttemptedInSession),
-            FurthestCheckpointReached = _furthestCheckpointInSession
-        };
-
-        AnalyticsService.Instance.RecordEvent(evt);
-        Debug.Log($"[Metrics] Session Ended - Duration: {sessionDuration:F2} minutes");
+        // Unity Analytics is disabled for this project. End the local session without contacting the SDK.
+        Debug.Log($"[Metrics] Local session ended - Duration: {sessionDuration:F2} minutes");
 
         _isSessionActive = false;
     }
@@ -407,7 +326,7 @@ public class MetricsManager : MonoBehaviour
         EndSession();
     }
 
-    
+
     public int GetLivesRemaining() => _livesRemaining;
     public int GetCurrentAttemptNumber() => _currentAttemptNumber;
     public int GetTotalDeathsInZone() => _totalDeathsInZone;

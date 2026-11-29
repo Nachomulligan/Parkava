@@ -233,7 +233,7 @@ MonoBehaviour:
   interactionLayer:
     serializedVersion: 2
     m_Bits: 64
-  initialHealth: 1
+  initialHealth: 100
 --- !u!136 &4841229273031352167
 CapsuleCollider:
   m_ObjectHideFlags: 0

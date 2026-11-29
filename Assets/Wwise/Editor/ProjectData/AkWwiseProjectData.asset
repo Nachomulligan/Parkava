@@ -487,8 +487,8 @@ MonoBehaviour:
         guid: 7ea8dc51a5f8b645ac4ac23911402253
       Path: Events\Default Work Unit\Play_SWC_Hit
       maxAttenuation: 0
-      maxDuration: -1
-      minDuration: -1
+      maxDuration: 0.8856247
+      minDuration: 0.35066748
   RtpcWwu:
   - PhysicalPath: Game Parameters\Ambience.wwu
     PathAndIcons:

@@ -68,10 +68,7 @@ public class LethalObject : MonoBehaviour
         character.SetDeathCause(causeString);
 
         // Causar da?o letal
-        if (character.health != null)
-        {
-            character.health.TakeDamage(9999);
-        }
+        character.TakeDamage(9999, causeString);
 
         Debug.Log($"[LethalObject] Player killed by {causeString}");
     }

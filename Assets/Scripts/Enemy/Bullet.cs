@@ -48,9 +48,7 @@ public class Bullet : MonoBehaviour
             if (character != null && other.gameObject == character.gameObject)
             {
                 // METRICS: Establecer causa de muerte antes de hacer daño
-                character.SetDeathCause("enemy_shot");
-                
-                character.health.TakeDamage(damage);
+                character.TakeDamage(damage, "enemy_shot");
                 gameObject.SetActive(false);
             }
         }

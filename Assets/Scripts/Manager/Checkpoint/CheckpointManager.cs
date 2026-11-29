@@ -32,7 +32,7 @@ public class CheckpointManager : MonoBehaviour
             var character = ServiceLocator.Instance.GetService(nameof(Character)) as Character;
             if (character != null && character.health != null)
             {
-                character.health.Heal(character.health.GetMaxHealth());
+                character.Heal(character.health.GetMaxHealth());
                 Debug.Log($"Player respawned at: {respawnPosition}");
             }
             else
