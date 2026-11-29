@@ -72,6 +72,10 @@ public class PlayerMovement : MonoBehaviour
     public bool IsGrounded => grounded;
     public Collider GroundCollider { get; private set; }
     public Vector3 GroundContactPoint { get; private set; }
+    public Vector3 GroundProbePosition => groundPoint != null ? groundPoint.position : transform.position;
+    public float GroundProbeStartOffset => groundProbeStartOffset;
+    public float GroundProbeDistance => groundProbeDistance;
+    public float GroundProbeRadius => groundProbeRadius;
     public float PlanarSpeed => rb == null ? 0f : new Vector3(rb.velocity.x, 0f, rb.velocity.z).magnitude;
 
     void Awake()
