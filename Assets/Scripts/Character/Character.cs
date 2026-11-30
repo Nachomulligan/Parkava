@@ -29,6 +29,7 @@ public class Character : MonoBehaviour
     private int _consecutiveHitCount;
     private DestructiblePlatformService _platformService;
     private float _nextDamageTime;
+    private LowHealthScreenEffect _healthScreenEffect;
 
     private void Awake()
     {
@@ -39,6 +40,8 @@ public class Character : MonoBehaviour
     {
         health = new Health(initialHealth);
         health.OnDeath += Die;
+        _healthScreenEffect = FindObjectOfType<LowHealthScreenEffect>();
+        BindHealthScreenEffect();
         
         _platformService = ServiceLocator.Instance.GetService(nameof(DestructiblePlatformService)) as DestructiblePlatformService;
         if (_platformService != null)
@@ -97,7 +100,14 @@ public class Character : MonoBehaviour
         health.OnDeath += Die;
         if (_platformService != null)
             health.OnDeath += _platformService.ReactivateAllPlatforms;
+        BindHealthScreenEffect();
         _consecutiveHitCount = 0;
+    }
+
+    private void BindHealthScreenEffect()
+    {
+        if (_healthScreenEffect != null)
+            _healthScreenEffect.Bind(health);
     }
 
     /// <summary>Applies damage and selects the Wwise hit switch in hit order.</summary>

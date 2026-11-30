@@ -51,5 +51,11 @@ namespace HealthSystem
             add => _baseHealth.OnDeath += value;
             remove => _baseHealth.OnDeath -= value;
         }
+
+        public event Action<int, int, int> OnHealthChanged
+        {
+            add => _baseHealth.OnHealthChanged += value;
+            remove => _baseHealth.OnHealthChanged -= value;
+        }
     }
 }

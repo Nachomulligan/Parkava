@@ -12,5 +12,6 @@ namespace HealthSystem
         int GetCurrentHealth();
         int GetMaxHealth();
         event Action OnDeath;
+        event Action<int, int, int> OnHealthChanged;
     }
 }
