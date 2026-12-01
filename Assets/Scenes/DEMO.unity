@@ -6648,6 +6648,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d20d43cfcba44e0d9e13f1605c711201, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dayMusicMultiplier: 1
+  eveningMusicMultiplier: 0.35
+  nightMusicMultiplier: 0.22
+  musicVolumeTransitionSeconds: 2
 --- !u!1001 &2880720466620786252
 PrefabInstance:
   m_ObjectHideFlags: 0

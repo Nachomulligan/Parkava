@@ -141,7 +141,11 @@ public class PauseMenu : MonoBehaviour
     private void HandleVolumeChanged(uint rtpcId, TMP_Text label, string labelText, float value)
     {
         UpdateVolumeLabel(label, labelText, value);
-        SetWwiseParameter(rtpcId, value);
+
+        if (rtpcId == MusicVolumeParameterId && controlDemoMusicStates && DemoInteractiveMusicManager.Instance != null)
+            DemoInteractiveMusicManager.Instance.SetMusicBaseVolume(value);
+        else
+            SetWwiseParameter(rtpcId, value);
     }
 
     private void UpdateVolumeLabel(TMP_Text label, string labelText, float value)
@@ -167,7 +171,15 @@ public class PauseMenu : MonoBehaviour
 
         SetWwiseParameter(SfxVolumeParameterId, sfxSlider.value);
         SetWwiseParameter(AmbienceVolumeParameterId, ambienceSlider.value);
-        SetWwiseParameter(MusicVolumeParameterId, musicSlider.value);
+        ApplyMusicBaseVolume(musicSlider.value);
+    }
+
+    private void ApplyMusicBaseVolume(float value)
+    {
+        if (controlDemoMusicStates && DemoInteractiveMusicManager.Instance != null)
+            DemoInteractiveMusicManager.Instance.SetMusicBaseVolume(value);
+        else
+            SetWwiseParameter(MusicVolumeParameterId, value);
     }
 
     private void SetWwiseParameter(uint rtpcId, float value)
