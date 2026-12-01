@@ -303,8 +303,25 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: 0c9459f34831994680efdea1483de9da
     GuidInternal: 
-    m_lastTime: -8584096813674775808
+    m_lastTime: -8584054683058111735
     List:
+    - name: Ambience
+      guid: bc4e8307ae104d43922f705224ba7201
+      id: 85412153
+      PathAndIcons:
+      - ElementName: Master-Mixer Hierarchy
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 0c9459f34831994680efdea1483de9da
+      - ElementName: Master Audio Bus
+        ObjectType: 2
+        guid: d8a41415a61d2a41a17e75ca0c2149f3
+      - ElementName: Ambience
+        ObjectType: 2
+        guid: bc4e8307ae104d43922f705224ba7201
+      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Ambience
     - name: Master Audio Bus
       guid: d8a41415a61d2a41a17e75ca0c2149f3
       id: 3803692087
@@ -319,6 +336,23 @@ MonoBehaviour:
         ObjectType: 2
         guid: d8a41415a61d2a41a17e75ca0c2149f3
       Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus
+    - name: Music
+      guid: 61475f0f5c2bab43a29aba4e6976a3a6
+      id: 3991942870
+      PathAndIcons:
+      - ElementName: Master-Mixer Hierarchy
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 0c9459f34831994680efdea1483de9da
+      - ElementName: Master Audio Bus
+        ObjectType: 2
+        guid: d8a41415a61d2a41a17e75ca0c2149f3
+      - ElementName: Music
+        ObjectType: 2
+        guid: 61475f0f5c2bab43a29aba4e6976a3a6
+      Path: Master-Mixer Hierarchy\Default Work Unit\Master Audio Bus\Music
     - name: REVERBS
       guid: f5f390578a1d95429edf06fa7fa542a9
       id: 3545700988
@@ -545,8 +579,50 @@ MonoBehaviour:
     ParentPath: Game Parameters\Default Work Unit
     guid: b3a5c9a48419144c908a30d351dfb4a6
     GuidInternal: 
-    m_lastTime: -8584102786214775808
-    List: []
+    m_lastTime: -8584054683058051756
+    List:
+    - name: Volume_Ambience
+      guid: 4e853c40594f914f83ed3f919da030cd
+      id: 269715282
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b3a5c9a48419144c908a30d351dfb4a6
+      - ElementName: Volume_Ambience
+        ObjectType: 13
+        guid: 4e853c40594f914f83ed3f919da030cd
+      Path: Game Parameters\Default Work Unit\Volume_Ambience
+    - name: Volume_Music
+      guid: e3e30f134e3e9b4b96acb7bb65d5c717
+      id: 3891337659
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b3a5c9a48419144c908a30d351dfb4a6
+      - ElementName: Volume_Music
+        ObjectType: 13
+        guid: e3e30f134e3e9b4b96acb7bb65d5c717
+      Path: Game Parameters\Default Work Unit\Volume_Music
+    - name: Volume_SFX
+      guid: c88500fc4f30a1478412af97a9634229
+      id: 3673881719
+      PathAndIcons:
+      - ElementName: Game Parameters
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b3a5c9a48419144c908a30d351dfb4a6
+      - ElementName: Volume_SFX
+        ObjectType: 13
+        guid: c88500fc4f30a1478412af97a9634229
+      Path: Game Parameters\Default Work Unit\Volume_SFX
   - PhysicalPath: Game Parameters\Factory Soundseed Air Game Syncs.wwu
     PathAndIcons:
     - ElementName: Game Parameters
