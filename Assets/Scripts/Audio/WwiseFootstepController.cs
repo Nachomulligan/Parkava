@@ -31,6 +31,7 @@ public class WwiseFootstepController : MonoBehaviour
     [SerializeField, Min(0.01f)] private float explicitSurfaceProbeRadius = 0.2f;
     [SerializeField, Min(1)] private int explicitSurfaceProbeCapacity = 16;
     [SerializeField, Min(0f)] private float terrainRoadProbeRadius = 0.25f;
+    [SerializeField, Range(0.01f, 1f)] private float roadLayerWeightThreshold = 0.5f;
     [SerializeField] private bool showGroundProbeGizmo = true;
     [SerializeField] private bool logSurfaceReadings = true;
     [SerializeField, Min(0.1f)] private float surfaceLogInterval = 1f;
@@ -105,7 +106,9 @@ public class WwiseFootstepController : MonoBehaviour
         if (audioEvent == null || playerMovement.GroundCollider == null)
             return;
 
-        Vector3 surfaceSamplePoint = playerMovement.GroundContactPoint;
+        Vector3 surfaceSamplePoint = playerMovement.GroundCollider is TerrainCollider
+            ? playerMovement.GroundProbePosition
+            : playerMovement.GroundContactPoint;
         if (!TryGetSwitchId(playerMovement.GroundCollider, surfaceSamplePoint, out uint switchId))
             return;
 
@@ -138,7 +141,7 @@ public class WwiseFootstepController : MonoBehaviour
         if (data == null || data.terrainLayers == null || data.terrainLayers.Length == 0)
             return "no TerrainLayers";
 
-        Vector3 localPoint = contactPoint - terrainCollider.transform.position;
+        Vector3 localPoint = terrainCollider.transform.InverseTransformPoint(contactPoint);
         int x = Mathf.Clamp(
             Mathf.RoundToInt(Mathf.Clamp01(localPoint.x / data.size.x) * (data.alphamapWidth - 1)),
             0,
@@ -308,51 +311,41 @@ public class WwiseFootstepController : MonoBehaviour
             return true;
         }
 
-        Vector3 localPoint = contactPoint - terrainCollider.transform.position;
+        // Sample at the player's center XZ, directly beneath GroundPoint. The
+        // SphereCast contact point can be horizontally offset on sloped terrain.
+        Vector3 localPoint = terrainCollider.transform.InverseTransformPoint(contactPoint);
         float normalizedX = Mathf.Clamp01(localPoint.x / terrainData.size.x);
         float normalizedZ = Mathf.Clamp01(localPoint.z / terrainData.size.z);
         int centerX = Mathf.Clamp(Mathf.RoundToInt(normalizedX * (terrainData.alphamapWidth - 1)), 0, terrainData.alphamapWidth - 1);
         int centerY = Mathf.Clamp(Mathf.RoundToInt(normalizedZ * (terrainData.alphamapHeight - 1)), 0, terrainData.alphamapHeight - 1);
 
-        int radiusX = Mathf.CeilToInt(terrainRoadProbeRadius / terrainData.size.x * terrainData.alphamapWidth);
-        int radiusY = Mathf.CeilToInt(terrainRoadProbeRadius / terrainData.size.z * terrainData.alphamapHeight);
-        int startX = Mathf.Max(0, centerX - radiusX);
-        int startY = Mathf.Max(0, centerY - radiusY);
-        int sampleWidth = Mathf.Min(terrainData.alphamapWidth - startX, radiusX * 2 + 1);
-        int sampleHeight = Mathf.Min(terrainData.alphamapHeight - startY, radiusY * 2 + 1);
-        float[,,] weights = terrainData.GetAlphamaps(startX, startY, sampleWidth, sampleHeight);
-
-        // Detect painted Road anywhere near the foot contact, even when the
-        // ground probe point falls slightly outside the visible path center.
+        float[,,] centerWeights = terrainData.GetAlphamaps(centerX, centerY, 1, 1);
+        float roadWeightAtPlayer = 0f;
+        int dominantLayer = 0;
         for (int i = 0; i < terrainData.terrainLayers.Length; i++)
         {
             TerrainLayer layer = terrainData.terrainLayers[i];
-            if (layer == null || !IsRoadLayer(layer.name))
-                continue;
+            float weight = centerWeights[0, 0, i];
 
-            for (int y = 0; y < sampleHeight; y++)
-            {
-                for (int x = 0; x < sampleWidth; x++)
-                {
-                    if (weights[y, x, i] > 0f)
-                    {
-                        switchId = GravelSwitchId;
-                        return true;
-                    }
-                }
-            }
-        }
-
-        int centerSampleX = centerX - startX;
-        int centerSampleY = centerY - startY;
-        int dominantLayer = 0;
-        for (int i = 1; i < terrainData.terrainLayers.Length; i++)
-        {
-            if (weights[centerSampleY, centerSampleX, i] > weights[centerSampleY, centerSampleX, dominantLayer])
+            if (weight > centerWeights[0, 0, dominantLayer])
                 dominantLayer = i;
+
+            if (layer != null && IsRoadLayer(layer.name))
+                roadWeightAtPlayer += weight;
         }
 
-        string terrainLayerName = terrainData.terrainLayers[dominantLayer].name;
+        // Road wins only when it is the dominant painted surface at the
+        // sample point or its blend weight is strong enough there. Do not let
+        // a nearby road pixel override grass under the player's feet.
+        TerrainLayer dominantTerrainLayer = terrainData.terrainLayers[dominantLayer];
+        if ((dominantTerrainLayer != null && IsRoadLayer(dominantTerrainLayer.name)) ||
+            roadWeightAtPlayer >= roadLayerWeightThreshold)
+        {
+            switchId = GravelSwitchId;
+            return true;
+        }
+
+        string terrainLayerName = dominantTerrainLayer != null ? dominantTerrainLayer.name : string.Empty;
         return TryMapSurfaceName(terrainLayerName, out switchId);
     }
 
