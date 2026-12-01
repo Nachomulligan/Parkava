@@ -83,6 +83,8 @@ public class Character : MonoBehaviour
             var interactable = interactables[i];
 
             var interactableComponent = interactable.GetComponent<IInteractable>();
+            if (interactableComponent == null)
+                interactableComponent = interactable.GetComponentInParent<IInteractable>();
 
             if (interactableComponent != null)
             {
