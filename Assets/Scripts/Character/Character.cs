@@ -1,8 +1,10 @@
-﻿using HealthSystem;
+using HealthSystem;
+using System;
 using UnityEngine;
 
 public class Character : MonoBehaviour
 {
+    public event Action Died;
     [SerializeField] private Transform interactionPoint;
     [SerializeField] private float interactionRadius;
     [SerializeField] private LayerMask interactionLayer;
@@ -11,6 +13,8 @@ public class Character : MonoBehaviour
     [Header("Health Settings")]
     public IHealth health;
     [SerializeField, Min(1)] private int initialHealth = 100;
+    [SerializeField, Tooltip("Demo-only: let the scene game-over controller handle death without deactivating this player.")]
+    private bool useExternalDeathFlow;
 
     [Header("Wwise Hit Feedback")]
     [SerializeField] private bool playHitSwitchEvent = true;
@@ -30,6 +34,7 @@ public class Character : MonoBehaviour
     private DestructiblePlatformService _platformService;
     private float _nextDamageTime;
     private LowHealthScreenEffect _healthScreenEffect;
+    private bool _isDead;
 
     private void Awake()
     {
@@ -54,7 +59,7 @@ public class Character : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        if (!_isDead && Input.GetKeyDown(KeyCode.E))
         {
             TryInteract();
         }
@@ -97,6 +102,7 @@ public class Character : MonoBehaviour
 
         initialHealth = Mathf.Max(1, value);
         health = new Health(initialHealth);
+        _isDead = false;
         health.OnDeath += Die;
         if (_platformService != null)
             health.OnDeath += _platformService.ReactivateAllPlatforms;
@@ -113,7 +119,7 @@ public class Character : MonoBehaviour
     /// <summary>Applies damage and selects the Wwise hit switch in hit order.</summary>
     public void TakeDamage(int damage, string deathCause = null)
     {
-        if (health == null || damage <= 0 || health.GetCurrentHealth() <= 0)
+        if (_isDead || health == null || damage <= 0 || health.GetCurrentHealth() <= 0)
             return;
 
         if (Time.time < _nextDamageTime)
@@ -192,12 +198,24 @@ public class Character : MonoBehaviour
 
     private void Die()
     {
+        if (_isDead)
+            return;
+
+        _isDead = true;
         Debug.Log("Character has died.");
 
         // METRICS: Enviar evento de muerte
         if (_metricsManager != null)
         {
             _metricsManager.OnPlayerDied(_lastDeathCause, transform.position);
+        }
+
+        Died?.Invoke();
+
+        if (useExternalDeathFlow)
+        {
+            _lastDeathCause = "unknown";
+            return;
         }
 
         gameObject.SetActive(false);

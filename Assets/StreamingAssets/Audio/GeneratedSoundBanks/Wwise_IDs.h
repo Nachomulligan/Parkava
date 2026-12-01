@@ -14,6 +14,7 @@ namespace AK
     namespace EVENTS
     {
         static const AkUniqueID PLAY_BLD_AMB_ENCFOREST_TIME = 944363177U;
+        static const AkUniqueID PLAY_MS_GAMEPLAY = 2585308549U;
         static const AkUniqueID PLAY_SFX_CAVE_MAGICAL_LOOP = 490756411U;
         static const AkUniqueID PLAY_SWC_FOOTSTEPS = 1768203275U;
         static const AkUniqueID PLAY_SWC_HIT = 1834112345U;
@@ -21,6 +22,30 @@ namespace AK
 
     namespace STATES
     {
+        namespace SG_GAMEPLAY
+        {
+            static const AkUniqueID GROUP = 622656662U;
+
+            namespace STATE
+            {
+                static const AkUniqueID COMBAT = 2764240573U;
+                static const AkUniqueID EXPLORING = 1823678183U;
+                static const AkUniqueID NONE = 748895195U;
+            } // namespace STATE
+        } // namespace SG_GAMEPLAY
+
+        namespace SG_PLAYER
+        {
+            static const AkUniqueID GROUP = 2804678473U;
+
+            namespace STATE
+            {
+                static const AkUniqueID ALIVE = 655265632U;
+                static const AkUniqueID DEAD = 2044049779U;
+                static const AkUniqueID NONE = 748895195U;
+            } // namespace STATE
+        } // namespace SG_PLAYER
+
         namespace STATESET
         {
             static const AkUniqueID GROUP = 750250976U;
@@ -91,7 +116,9 @@ namespace AK
 
     namespace BUSSES
     {
+        static const AkUniqueID AMBIENCE = 85412153U;
         static const AkUniqueID MASTER_AUDIO_BUS = 3803692087U;
+        static const AkUniqueID MUSIC = 3991942870U;
         static const AkUniqueID REVERBS = 3545700988U;
         static const AkUniqueID SFX = 393239870U;
     } // namespace BUSSES

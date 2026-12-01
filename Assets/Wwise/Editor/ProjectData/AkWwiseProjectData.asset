@@ -391,7 +391,7 @@ MonoBehaviour:
     ParentPath: SoundBanks\Default Work Unit
     guid: 14e6404ef6076044ac585ba88094cda4
     GuidInternal: 
-    m_lastTime: -8584058793537124959
+    m_lastTime: -8584055225519373102
     List:
     - name: Main
       guid: 7ee8158380df0e43abd7a9c06a263ce1
@@ -419,7 +419,7 @@ MonoBehaviour:
     ParentPath: Events\Default Work Unit
     guid: 5ce0176aa45d1e4cb09b72bfc2cc0f3a
     GuidInternal: 
-    m_lastTime: -8584090812686488505
+    m_lastTime: -8584055225715016615
     List:
     - name: Play_BLD_Amb_EncForest_Time
       guid: e543c432ccbd7649bf49cfc9773cd549
@@ -435,6 +435,23 @@ MonoBehaviour:
         ObjectType: 3
         guid: e543c432ccbd7649bf49cfc9773cd549
       Path: Events\Default Work Unit\Play_BLD_Amb_EncForest_Time
+      maxAttenuation: 0
+      maxDuration: -1
+      minDuration: -1
+    - name: Play_MS_Gameplay
+      guid: 2efaff7b63f6d846b7a239064ac72a7c
+      id: 2585308549
+      PathAndIcons:
+      - ElementName: Events
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: 5ce0176aa45d1e4cb09b72bfc2cc0f3a
+      - ElementName: Play_MS_Gameplay
+        ObjectType: 3
+        guid: 2efaff7b63f6d846b7a239064ac72a7c
+      Path: Events\Default Work Unit\Play_MS_Gameplay
       maxAttenuation: 0
       maxDuration: -1
       minDuration: -1
@@ -695,8 +712,140 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: b09775bb9c785f4b93a7abad1367ab45
     GuidInternal: 
-    m_lastTime: -8584096813674775808
-    List: []
+    m_lastTime: -8584055235161324915
+    List:
+    - name: SG_Gameplay
+      guid: f66d67c5b8391541970540743d8fa7b2
+      id: 622656662
+      PathAndIcons:
+      - ElementName: States
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b09775bb9c785f4b93a7abad1367ab45
+      - ElementName: SG_Gameplay
+        ObjectType: 9
+        guid: f66d67c5b8391541970540743d8fa7b2
+      Path: States\Default Work Unit\SG_Gameplay
+      values:
+      - name: Combat
+        guid: dcffcf0d98af4b4e8a78e71c34ec69f5
+        id: 2764240573
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Gameplay
+          ObjectType: 9
+          guid: f66d67c5b8391541970540743d8fa7b2
+        - ElementName: Combat
+          ObjectType: 8
+          guid: dcffcf0d98af4b4e8a78e71c34ec69f5
+      - name: Exploring
+        guid: ddf567788110044e8d46065891e04f93
+        id: 1823678183
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Gameplay
+          ObjectType: 9
+          guid: f66d67c5b8391541970540743d8fa7b2
+        - ElementName: Exploring
+          ObjectType: 8
+          guid: ddf567788110044e8d46065891e04f93
+      - name: None
+        guid: fd362b875aee8143aedb2dce7de95c02
+        id: 748895195
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Gameplay
+          ObjectType: 9
+          guid: f66d67c5b8391541970540743d8fa7b2
+        - ElementName: None
+          ObjectType: 8
+          guid: fd362b875aee8143aedb2dce7de95c02
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
+    - name: SG_Player
+      guid: 39b4a01ba948c34593dfaf4900bc182c
+      id: 2804678473
+      PathAndIcons:
+      - ElementName: States
+        ObjectType: 5
+        guid: 00000000000000000000000000000000
+      - ElementName: Default Work Unit
+        ObjectType: 12
+        guid: b09775bb9c785f4b93a7abad1367ab45
+      - ElementName: SG_Player
+        ObjectType: 9
+        guid: 39b4a01ba948c34593dfaf4900bc182c
+      Path: States\Default Work Unit\SG_Player
+      values:
+      - name: Alive
+        guid: 67d6d3dd33fea7418b522bf3deda7981
+        id: 655265632
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Player
+          ObjectType: 9
+          guid: 39b4a01ba948c34593dfaf4900bc182c
+        - ElementName: Alive
+          ObjectType: 8
+          guid: 67d6d3dd33fea7418b522bf3deda7981
+      - name: Dead
+        guid: aaea960b486b8f4bb4e5cca73884719f
+        id: 2044049779
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Player
+          ObjectType: 9
+          guid: 39b4a01ba948c34593dfaf4900bc182c
+        - ElementName: Dead
+          ObjectType: 8
+          guid: aaea960b486b8f4bb4e5cca73884719f
+      - name: None
+        guid: 5ab0e22441e24a41b90d2d9dc2be9c74
+        id: 748895195
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Player
+          ObjectType: 9
+          guid: 39b4a01ba948c34593dfaf4900bc182c
+        - ElementName: None
+          ObjectType: 8
+          guid: 5ab0e22441e24a41b90d2d9dc2be9c74
+      ValueGuids: []
+      ValueIcons: []
+      valuesInternal: []
   - PhysicalPath: States\TPMAXISTATES.wwu
     PathAndIcons:
     - ElementName: States
