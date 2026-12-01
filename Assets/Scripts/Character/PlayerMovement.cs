@@ -52,6 +52,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private int maxJumpCount = 2;
     public int currentJumpCount = 0;
 
+    [Header("Wwise Jump Audio")]
+    [SerializeField] private bool playWwiseJumpEvent = true;
+    private const uint JumpEventId = 2655222125;
+
     [Header("Counter Movement Settings")]
     [SerializeField] public float airCounterMovement = 0.3f; // ⭐ NUEVO: Control de frenado en el aire
     [SerializeField] public bool enableAirCounterMovement = true; // ⭐
@@ -255,6 +259,10 @@ public class PlayerMovement : MonoBehaviour
         {
             coyoteTimeCounter = coyoteTime;
             currentJumpCount = 0;
+
+            WwiseFootstepController footstepController = GetComponent<WwiseFootstepController>();
+            if (footstepController != null)
+                footstepController.PlayLanding();
         }
     }
 
@@ -287,11 +295,7 @@ public class PlayerMovement : MonoBehaviour
             readyToJump = false;
             currentJumpCount++;
 
-            var audioService = ServiceLocator.Instance.GetService(nameof(AudioService)) as AudioService;
-            if (audioService != null)
-            {
-                audioService.PlaySFX("Jump");
-            }
+            PlayJumpSound();
 
             // Reset Y velocity antes de aplicar fuerza
             Vector3 vel = rb.velocity;
@@ -308,11 +312,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else if (!grounded && currentJumpCount < maxJumpCount)
         {
-            var audioService = ServiceLocator.Instance.GetService(nameof(AudioService)) as AudioService;
-            if (audioService != null)
-            {
-                audioService.PlaySFX("Jump");
-            }
+            PlayJumpSound();
 
             currentJumpCount++;
             Vector3 vel = rb.velocity;
@@ -322,6 +322,12 @@ public class PlayerMovement : MonoBehaviour
             rb.AddForce(Vector2.up * jumpForce * 1.5f);
             ignoreGroundProbeWhileAscending = true;
         }
+    }
+
+    private void PlayJumpSound()
+    {
+        if (playWwiseJumpEvent && AkSoundEngine.IsInitialized())
+            AkSoundEngine.PostEvent(JumpEventId, gameObject);
     }
 
     private void ResetJump()

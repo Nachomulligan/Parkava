@@ -101,6 +101,7 @@ MonoBehaviour:
     idInternal: 0
     valueGuidInternal: 
     WwiseObjectReference: {fileID: 11400000, guid: bc338aad3e78a6d4d9d847c6c8dd9e46, type: 2}
+  playLandingFootstep: 1
   minimumPlanarSpeed: 0.5
   referenceSpeed: 8
   stepIntervalAtReferenceSpeed: 0.45
@@ -214,6 +215,7 @@ MonoBehaviour:
   fallMultiplier: 1.8
   maxJumpCount: 2
   currentJumpCount: 0
+  playWwiseJumpEvent: 1
   airCounterMovement: 0.02
   enableAirCounterMovement: 1
 --- !u!114 &1031818558567909018

@@ -5,6 +5,7 @@ using UnityEngine;
 public class Character : MonoBehaviour
 {
     public event Action Died;
+    public int CurrentHealth => health != null ? health.GetCurrentHealth() : 0;
     [SerializeField] private Transform interactionPoint;
     [SerializeField] private float interactionRadius;
     [SerializeField] private LayerMask interactionLayer;

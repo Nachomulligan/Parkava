@@ -16,6 +16,7 @@ public class WwiseFootstepController : MonoBehaviour
 
     [Header("Wwise")]
     [SerializeField] private AK.Wwise.Event footstepEvent;
+    [SerializeField] private bool playLandingFootstep = true;
 
     [Header("Step Timing")]
     [SerializeField, Min(0f)] private float minimumPlanarSpeed = 0.5f;
@@ -89,13 +90,28 @@ public class WwiseFootstepController : MonoBehaviour
 
     private void PostFootstep()
     {
-        Vector3 surfaceSamplePoint = playerMovement.GroundProbePosition;
+        PostSurfaceEvent(footstepEvent);
+    }
+
+    /// <summary>Plays the landing variation using the surface detected beneath the player.</summary>
+    public void PlayLanding()
+    {
+        if (playLandingFootstep)
+            PostSurfaceEvent(footstepEvent);
+    }
+
+    private void PostSurfaceEvent(AK.Wwise.Event audioEvent)
+    {
+        if (audioEvent == null || playerMovement.GroundCollider == null)
+            return;
+
+        Vector3 surfaceSamplePoint = playerMovement.GroundContactPoint;
         if (!TryGetSwitchId(playerMovement.GroundCollider, surfaceSamplePoint, out uint switchId))
             return;
 
         LogSurfaceReading(playerMovement.GroundCollider, surfaceSamplePoint, switchId);
         AkSoundEngine.SetSwitch(FootstepsSwitchGroupId, switchId, gameObject);
-        footstepEvent.Post(gameObject);
+        audioEvent.Post(gameObject);
     }
 
     private void LogSurfaceReading(Collider groundCollider, Vector3 surfaceSamplePoint, uint switchId)

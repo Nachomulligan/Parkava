@@ -14,7 +14,9 @@ namespace AK
     namespace EVENTS
     {
         static const AkUniqueID PLAY_BLD_AMB_ENCFOREST_TIME = 944363177U;
+        static const AkUniqueID PLAY_EATSFX = 92406833U;
         static const AkUniqueID PLAY_MS_GAMEPLAY = 2585308549U;
+        static const AkUniqueID PLAY_RND_JUMP = 2655222125U;
         static const AkUniqueID PLAY_SFX_CAVE_MAGICAL_LOOP = 490756411U;
         static const AkUniqueID PLAY_SWC_FOOTSTEPS = 1768203275U;
         static const AkUniqueID PLAY_SWC_HIT = 1834112345U;

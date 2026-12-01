@@ -5,6 +5,8 @@ using UnityEngine;
 public class Healable : MonoBehaviour
 {
     [SerializeField, Min(0)] private int healAmount = 33;
+    [SerializeField] private bool playEatEvent = true;
+    private const uint EatEventId = 92406833;
 
     private void Reset()
     {
@@ -14,7 +16,13 @@ public class Healable : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         Character character = other.GetComponentInParent<Character>();
-        if (character != null)
-            character.Heal(healAmount);
+        if (character == null || healAmount <= 0)
+            return;
+
+        int previousHealth = character.CurrentHealth;
+        character.Heal(healAmount);
+
+        if (character.CurrentHealth > previousHealth && playEatEvent && AkSoundEngine.IsInitialized())
+            AkSoundEngine.PostEvent(EatEventId, character.gameObject);
     }
 }
