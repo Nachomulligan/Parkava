@@ -30,6 +30,7 @@ namespace AK
             {
                 static const AkUniqueID COMBAT = 2764240573U;
                 static const AkUniqueID EXPLORING = 1823678183U;
+                static const AkUniqueID MENU = 2607556080U;
                 static const AkUniqueID NONE = 748895195U;
             } // namespace STATE
         } // namespace SG_GAMEPLAY

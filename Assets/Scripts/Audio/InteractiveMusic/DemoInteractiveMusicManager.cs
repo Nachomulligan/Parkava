@@ -10,6 +10,7 @@ public sealed class DemoInteractiveMusicManager : MonoBehaviour
     private const uint GameplayGroup = 622656662;
     private const uint GameplayExploring = 1823678183;
     private const uint GameplayCombat = 2764240573;
+    private const uint GameplayMenu = 2607556080;
     private const uint PlayerGroup = 2804678473;
     private const uint PlayerAlive = 655265632;
     private const uint PlayerDead = 2044049779;
@@ -17,6 +18,8 @@ public sealed class DemoInteractiveMusicManager : MonoBehaviour
 
     private readonly HashSet<CombatMusicTrigger> activeCombatZones = new HashSet<CombatMusicTrigger>();
     private bool isDead;
+    private bool isPaused;
+    private bool wasCombatBeforePause;
     private bool musicPosted;
     private bool wwiseWarningSent;
 
@@ -81,10 +84,31 @@ public sealed class DemoInteractiveMusicManager : MonoBehaviour
         SetWwiseState(PlayerGroup, PlayerDead);
     }
 
+    public void PauseGameplayMusic()
+    {
+        if (isDead || isPaused)
+            return;
+
+        wasCombatBeforePause = activeCombatZones.Count > 0;
+        isPaused = true;
+        ApplyGameplayState();
+    }
+
+    public void ResumeGameplayMusic()
+    {
+        if (!isPaused)
+            return;
+
+        isPaused = false;
+        SetWwiseState(GameplayGroup, wasCombatBeforePause ? GameplayCombat : GameplayExploring);
+    }
+
     /// <summary>Restores states for a new run without reposting MS_Gameplay.</summary>
     public void ResetForRestart()
     {
         isDead = false;
+        isPaused = false;
+        wasCombatBeforePause = false;
         activeCombatZones.Clear();
         ApplyStates();
     }
@@ -97,7 +121,10 @@ public sealed class DemoInteractiveMusicManager : MonoBehaviour
 
     private void ApplyGameplayState()
     {
-        SetWwiseState(GameplayGroup, activeCombatZones.Count > 0 ? GameplayCombat : GameplayExploring);
+        uint stateId = isPaused
+            ? GameplayMenu
+            : activeCombatZones.Count > 0 ? GameplayCombat : GameplayExploring;
+        SetWwiseState(GameplayGroup, stateId);
     }
 
     private void SetWwiseState(uint groupId, uint stateId)

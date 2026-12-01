@@ -303,7 +303,7 @@ MonoBehaviour:
     ParentPath: Master-Mixer Hierarchy\Default Work Unit
     guid: 0c9459f34831994680efdea1483de9da
     GuidInternal: 
-    m_lastTime: -8584054683058111735
+    m_lastTime: -8584054665272496275
     List:
     - name: Ambience
       guid: bc4e8307ae104d43922f705224ba7201
@@ -788,7 +788,7 @@ MonoBehaviour:
     ParentPath: States\Default Work Unit
     guid: b09775bb9c785f4b93a7abad1367ab45
     GuidInternal: 
-    m_lastTime: -8584055235161324915
+    m_lastTime: -8584054667001187867
     List:
     - name: SG_Gameplay
       guid: f66d67c5b8391541970540743d8fa7b2
@@ -837,6 +837,22 @@ MonoBehaviour:
         - ElementName: Exploring
           ObjectType: 8
           guid: ddf567788110044e8d46065891e04f93
+      - name: Menu
+        guid: 42b3a808d86a0a45b0401a164a6b0ef6
+        id: 2607556080
+        PathAndIcons:
+        - ElementName: States
+          ObjectType: 5
+          guid: 00000000000000000000000000000000
+        - ElementName: Default Work Unit
+          ObjectType: 12
+          guid: b09775bb9c785f4b93a7abad1367ab45
+        - ElementName: SG_Gameplay
+          ObjectType: 9
+          guid: f66d67c5b8391541970540743d8fa7b2
+        - ElementName: Menu
+          ObjectType: 8
+          guid: 42b3a808d86a0a45b0401a164a6b0ef6
       - name: None
         guid: fd362b875aee8143aedb2dce7de95c02
         id: 748895195

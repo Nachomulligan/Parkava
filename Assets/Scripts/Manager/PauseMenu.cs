@@ -7,6 +7,7 @@ using static GameManager;
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField] public GameObject pauseMenuUI;
+    [SerializeField] private bool controlDemoMusicStates;
 
     private const uint SfxVolumeParameterId = 3673881719;
     private const uint AmbienceVolumeParameterId = 269715282;
@@ -50,12 +51,18 @@ public class PauseMenu : MonoBehaviour
     {
         pauseMenuUI.SetActive(true);
         GameManager.Instance.GoToPauseMenu();
+
+        if (controlDemoMusicStates)
+            DemoInteractiveMusicManager.Instance?.PauseGameplayMusic();
     }
 
     public void Resume()
     {
         pauseMenuUI.SetActive(false);
         GameManager.Instance.GoToGameplay();
+
+        if (controlDemoMusicStates)
+            DemoInteractiveMusicManager.Instance?.ResumeGameplayMusic();
     }
 
     public void LoadScene(string sceneName)

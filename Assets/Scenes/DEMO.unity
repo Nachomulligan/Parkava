@@ -2713,6 +2713,16 @@ PrefabInstance:
       propertyPath: m_margin.w
       value: -33.750645
       objectReference: {fileID: 0}
+    - target: {fileID: 5475773173270616722, guid: 4af691dc658d2d1478abbf82b6a19ef1,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 5928042053713657934, guid: 4af691dc658d2d1478abbf82b6a19ef1,
+        type: 3}
+      propertyPath: controlDemoMusicStates
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6130952392951255595, guid: 4af691dc658d2d1478abbf82b6a19ef1,
         type: 3}
       propertyPath: m_LocalScale.x
